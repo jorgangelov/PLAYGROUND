@@ -7,6 +7,7 @@ try:
 except ImportError:  # pragma: no cover - headless environments without Tk
     tk = None  # type: ignore[assignment]
 from calculator import calculate
+from sound_effects import SoundPlayer
 
 
 def _format_number(value: float) -> str:
@@ -94,13 +95,18 @@ class CalculatorEngine:
 class CalculatorApp:
     """Tkinter-Fenster für den Taschenrechner."""
 
-    def __init__(self, root: tk.Tk) -> None:
+    def __init__(
+        self,
+        root: tk.Tk,
+        sound_player: SoundPlayer | None = None,
+    ) -> None:
         self.root = root
         self.root.title("Taschenrechner")
         self.root.resizable(False, False)
         self.root.configure(bg="#1e1e2e")
 
         self.engine = CalculatorEngine()
+        self.sound_player = sound_player if sound_player is not None else SoundPlayer()
         self.display_var = tk.StringVar(value=self.engine.display)
 
         display_label = tk.Label(
@@ -171,21 +177,27 @@ class CalculatorApp:
         root.bind("<Key>", self._on_key)
 
     def _on_digit(self, d: str) -> None:
+        self.sound_player.play_key(d)
         self.display_var.set(self.engine.press_digit(d))
 
     def _on_decimal(self) -> None:
+        self.sound_player.play_key(".")
         self.display_var.set(self.engine.press_decimal())
 
     def _on_op(self, op: str) -> None:
+        self.sound_player.play_key(op)
         self.display_var.set(self.engine.press_operator(op))
 
     def _on_equals(self) -> None:
+        self.sound_player.play_key("=")
         self.display_var.set(self.engine.press_equals())
 
     def _on_clear(self) -> None:
+        self.sound_player.play_key("C")
         self.display_var.set(self.engine.clear())
 
     def _on_backspace(self) -> None:
+        self.sound_player.play_key("⌫")
         self.display_var.set(self.engine.press_backspace())
 
     def _on_key(self, event: tk.Event) -> None:
