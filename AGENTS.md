@@ -33,7 +33,7 @@ Dieses Repository (`Anti_Play`) ist ein Test-, Lern- und Spielwiese-Repository f
      2. Verknüpften Branch anlegen (`gh issue develop <nr> --base main --name feat/<nr>-<slug> --checkout`, bzw. `fix/<nr>-<slug>`).
      3. Branch mit initialem Commit pushen und **Draft-PR** mit `Closes #<nr>` anlegen (`gh pr create --draft`), damit die Traceability `Issue ↔ PR ↔ Branch` steht.
      4. Änderungen umsetzen, Tests ausführen (`python -m unittest discover -s tests -v`), mit Conventional Commit (`feat: ... (#<nr>)`) in den Branch committen & pushen.
-     5. Draft-PR auf „Ready for Review“ setzen (`gh pr ready`), dem Nutzer eine E-Mail über das verbundene Gmail-Konto (Zieladresse aus lokaler Global-Regel bzw. `list_plugin_accounts`) senden und im Chat mit PR-Link, Branch, Issue und Testergebnis Bescheid geben.
+     5. Draft-PR auf „Ready for Review“ setzen (`gh pr ready`) und im Chat mit PR-Link, Branch, Issue und Testergebnis Bescheid geben (keine automatische E-Mail-Benachrichtigung).
 3. **Architektur & Sauberkeit:**
    - Geschäftslogik von UI-Code trennen, damit Tests automatisiert und headless laufen.
    - Temporäre Dateien oder Office-Lock-Dateien (`~$*.docx`) respektieren und nicht committen.

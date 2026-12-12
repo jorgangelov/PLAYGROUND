@@ -52,23 +52,15 @@ Dieser Skill bildet den End-to-End-Workflow mit voller Traceability (`Issue ↔ 
      git push
      ```
 
-5. **PR finalisieren, E-Mail senden & Bescheid sagen:**
+5. **PR finalisieren & Bescheid sagen:**
    - Aktualisiere die PR-Beschreibung mit einer kurzen Zusammenfassung der Änderungen und Tests und setze den PR auf „Ready for Review“:
      ```powershell
      gh pr edit --body "Closes #<nr>`n`n## Änderungen`n- ...`n`n## Tests`n- python -m unittest discover -s tests -v (grün)"
      gh pr ready
      ```
-   - **Nicht** eigenmächtig auf `main` mergen.
-   - **E-Mail-Benachrichtigung über das Gmail-Plugin senden:**
-     - Ermittle die Zieladresse über `list_plugin_accounts` (verbundenes `gmail`-Konto) bzw. die lokale Global-Regel `~/.gemini/config/rules/anti-play-notifications.md` (nie eine private Adresse hart in dieses öffentliche Repo schreiben).
-     - Schreibe den Markdown-Text mit Issue-Link, Branch-Name, PR-Link, Änderungsübersicht und Testergebnis als UTF-8-Datei ins Scratch-Verzeichnis (nicht in den Repo-Workspace) und versende ihn unter Windows über `--body-file`:
-       ```powershell
-       gmail mutate send --to "<gmail-adresse>" --subject "PR bereit: #<nr> - <kurztitel>" --md --body-file "<scratch>/pr-ready-mail.md"
-       ```
-     - Falls `AGY_UNATTENDED` aktiv ist (`mutate send` blockiert), lege als Fallback einen Entwurf per `gmail mutate create-draft` an und weise im Chat darauf hin.
-   - Melde dem Nutzer zusätzlich im Chat den Abschluss inklusive:
+   - **Nicht** eigenmächtig auf `main` mergen und **keine** automatische E-Mail-Benachrichtigung senden.
+   - Melde dem Nutzer im Chat den Abschluss inklusive:
      - Issue-Nummer / -Link
      - Branch-Name
      - Pull-Request-URL
-     - Status der versendeten E-Mail
      - Ergebnis der ausgeführten Tests
