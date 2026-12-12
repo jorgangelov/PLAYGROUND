@@ -11,7 +11,12 @@ Repository-Remote: `origin` (`https://github.com/jorgangelov/PLAYGROUND.git`), G
    - Niemals direkt auf `main` entwickeln, committen oder ohne Freigabe mergen.
    - Prüfe vor Start den aktuellen Branch (`git branch --show-current`).
 
-2. **Pflicht-Workflow für volle Traceability (`Issue ↔ Pull Request ↔ Branch`):**
+2. **Keine eigenständigen GitHub-Issues anlegen:**
+   - **Standardfall:** Der Nutzer legt GitHub-Issues selbst an und weist anschließend an, das jeweilige Issue abzuarbeiten.
+   - **Vorschlagen erlaubt, Anlegen nur nach Freigabe:** Du darfst dem Nutzer vorschlagen, ein neues GitHub-Issue anzulegen, darfst aber **niemals** eigenständig eines erstellen (`gh issue create`), ohne vorher beim Nutzer nachzufragen und eine ausdrückliche Freigabe einzuholen.
+   - Falls für eine gewünschte Änderung noch kein passendes Issue existiert, frage zuerst kurz beim Nutzer nach, ob er selbst ein Issue anlegen möchte, dir die Erstellung freigibt oder die Änderung in einen bestehenden offenen Branch/PR aufgenommen werden soll.
+
+3. **Pflicht-Workflow für volle Traceability (`Issue ↔ Pull Request ↔ Branch`):**
    - **Schritt 1 – Issue lesen:** Analysiere zuerst das genannte GitHub-Issue über `gh issue view <nr> --comments`.
    - **Schritt 2 – Verknüpften Branch erstellen:** Erstelle den Branch direkt mit Issue-Verknüpfung auf GitHub:
      `gh issue develop <nr> --base main --name feat/<nr>-<kurzname> --checkout`

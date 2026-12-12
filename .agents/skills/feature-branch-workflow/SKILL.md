@@ -19,6 +19,8 @@ Dieser Skill bildet den End-to-End-Workflow mit voller Traceability (`Issue ↔ 
    ```
    - Lies Titel, Beschreibung, Akzeptanzkriterien und Kommentare vollständig.
    - Falls keine Issue-Nummer genannt wurde, prüfe offene Issues mit `gh issue list` und frage bei Unklarheit kurz nach.
+   - **Standardfall:** Der Nutzer legt Issues selbst an und beauftragt anschließend die Umsetzung.
+   - **Vorschlagen erlaubt, Anlegen nur nach Freigabe:** Du darfst dem Nutzer vorschlagen, ein neues GitHub-Issue anzulegen, darfst aber **niemals** eigenständig ein Issue erstellen (`gh issue create`), ohne vorher nachzufragen und eine ausdrückliche Freigabe abzuwarten.
 
 2. **Passenden Branch mit Issue-Verknüpfung erstellen:**
    - Stelle sicher, dass `main` aktuell ist (`git checkout main; git pull --ff-only`).

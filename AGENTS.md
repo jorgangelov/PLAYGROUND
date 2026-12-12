@@ -28,6 +28,7 @@ Dieses Repository (`Anti_Play`) ist ein Test-, Lern- und Spielwiese-Repository f
    - Code-Bezeichner (Variablen, Funktionen, Klassen, Module, Dateinamen) sind auf **Englisch**.
 2. **Git- & GitHub-Workflow (strikt, volle Traceability):**
    - **Niemals** direkt auf `main` entwickeln, committen oder eigenmächtig mergen.
+   - **Keine eigenständigen Issues anlegen:** Der Standardfall ist, dass der Nutzer Issues selbst anlegt und anschließend anweist, diese abzuarbeiten. Du darfst zwar vorschlagen, ein neues GitHub-Issue anzulegen, darfst aber **niemals** eigenständig eines erstellen (`gh issue create`), ohne vorher nachzufragen und die ausdrückliche Freigabe des Nutzers abzuwarten.
    - Standard-Ablauf über GitHub-Issue → Branch → Pull Request:
      1. Issue auf GitHub prüfen (`gh issue view <nr> --comments`).
      2. Verknüpften Branch anlegen (`gh issue develop <nr> --base main --name feat/<nr>-<slug> --checkout`, bzw. `fix/<nr>-<slug>`).
