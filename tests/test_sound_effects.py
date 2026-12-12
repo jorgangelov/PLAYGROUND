@@ -6,53 +6,66 @@ import unittest
 import wave
 
 from sound_effects import (
-    DEFAULT_FREQUENCIES,
-    DTMF_FREQUENCIES,
+    CARTOON_SOUNDS,
+    DEFAULT_CARTOON_SOUND,
+    CartoonSoundSpec,
     SoundPlayer,
-    generate_dtmf_wav,
-    get_frequencies_for_key,
+    generate_cartoon_wav,
+    get_sound_spec_for_key,
 )
 
 
 class TestSoundEffects(unittest.TestCase):
-    def test_dtmf_frequencies_for_digits_and_operators(self) -> None:
-        self.assertEqual(get_frequencies_for_key("1"), (697.0, 1209.0))
-        self.assertEqual(get_frequencies_for_key("5"), (770.0, 1336.0))
-        self.assertEqual(get_frequencies_for_key("9"), (852.0, 1477.0))
-        self.assertEqual(get_frequencies_for_key("0"), (941.0, 1336.0))
-        self.assertEqual(get_frequencies_for_key("*"), (941.0, 1209.0))
-        self.assertEqual(get_frequencies_for_key("unknown"), DEFAULT_FREQUENCIES)
+    def test_cartoon_specs_for_keys_and_fallback(self) -> None:
+        self.assertEqual(get_sound_spec_for_key("1"), CARTOON_SOUNDS["1"])
+        self.assertEqual(get_sound_spec_for_key("="), CARTOON_SOUNDS["="])
+        self.assertEqual(get_sound_spec_for_key("*"), CARTOON_SOUNDS["*"])
+        self.assertEqual(get_sound_spec_for_key("unknown"), DEFAULT_CARTOON_SOUND)
 
-    def test_all_calculator_keys_have_unique_tone_pairs(self) -> None:
+    def test_all_calculator_keys_have_unique_cartoon_sounds(self) -> None:
         expected_keys = {
             "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
             ".", "+", "-", "*", "/", "=", "C", "⌫",
         }
-        self.assertTrue(expected_keys.issubset(DTMF_FREQUENCIES.keys()))
-        self.assertEqual(len(set(DTMF_FREQUENCIES.values())), len(DTMF_FREQUENCIES))
+        self.assertTrue(expected_keys.issubset(CARTOON_SOUNDS.keys()))
+        self.assertEqual(len(set(CARTOON_SOUNDS.values())), len(CARTOON_SOUNDS))
 
-    def test_generate_dtmf_wav_format_and_signal(self) -> None:
-        wav_bytes = generate_dtmf_wav(697.0, 1209.0, duration_ms=80, sample_rate=16000, volume=0.3)
-        self.assertTrue(wav_bytes.startswith(b"RIFF"))
+    def test_generate_cartoon_wav_format_and_waveforms(self) -> None:
+        for waveform in ("sine", "triangle", "square", "wobble"):
+            spec = CartoonSoundSpec(
+                start_freq=300.0,
+                end_freq=900.0,
+                duration_ms=80,
+                waveform=waveform,
+                vibrato_hz=20.0,
+                vibrato_depth=0.1,
+            )
+            wav_bytes = generate_cartoon_wav(spec, sample_rate=16000, volume=0.3)
+            self.assertTrue(wav_bytes.startswith(b"RIFF"))
 
-        with wave.open(io.BytesIO(wav_bytes), "rb") as wav_file:
-            self.assertEqual(wav_file.getnchannels(), 1)
-            self.assertEqual(wav_file.getsampwidth(), 2)
-            self.assertEqual(wav_file.getframerate(), 16000)
-            self.assertEqual(wav_file.getnframes(), 1280)
-            frames = wav_file.readframes(1280)
+            with wave.open(io.BytesIO(wav_bytes), "rb") as wav_file:
+                self.assertEqual(wav_file.getnchannels(), 1)
+                self.assertEqual(wav_file.getsampwidth(), 2)
+                self.assertEqual(wav_file.getframerate(), 16000)
+                self.assertEqual(wav_file.getnframes(), 1280)
+                frames = wav_file.readframes(1280)
 
-        samples = struct.unpack("<1280h", frames)
-        self.assertGreater(max(samples), 0)
-        self.assertLess(min(samples), 0)
+            samples = struct.unpack("<1280h", frames)
+            self.assertGreater(max(samples), 0)
+            self.assertLess(min(samples), 0)
 
-    def test_generate_dtmf_wav_validation(self) -> None:
+    def test_generate_cartoon_wav_validation(self) -> None:
+        valid_spec = CartoonSoundSpec(300.0, 900.0, duration_ms=80, waveform="sine")
         with self.assertRaises(ValueError):
-            generate_dtmf_wav(697.0, 1209.0, duration_ms=0)
+            generate_cartoon_wav(valid_spec, duration_ms=0)
         with self.assertRaises(ValueError):
-            generate_dtmf_wav(697.0, 1209.0, sample_rate=-1)
+            generate_cartoon_wav(valid_spec, sample_rate=-1)
         with self.assertRaises(ValueError):
-            generate_dtmf_wav(697.0, 1209.0, volume=1.5)
+            generate_cartoon_wav(valid_spec, volume=1.5)
+        with self.assertRaises(ValueError):
+            generate_cartoon_wav(CartoonSoundSpec(0.0, 900.0))
+        with self.assertRaises(ValueError):
+            generate_cartoon_wav(CartoonSoundSpec(300.0, 900.0, waveform="invalid"))
 
     def test_sound_player_plays_and_caches_wav(self) -> None:
         played: list[bytes] = []
